@@ -383,7 +383,7 @@ function nextTurn(){
   const atTee = live.filter(i=>G.balls[i].strokes===0);
   const pick = atTee.length ? atTee[0] : live.reduce((a,i)=>dist(G.balls[i],h.cup)>dist(G.balls[a],h.cup)?i:a, live[0]);
   G.cur = pick; G.phase = 'aim'; setAimToCup(); updateHud();
-  if (G.players.length>1) { showBanner(`${G.players[pick].name} 차례`, 1300); vib(30); }
+  if (G.players.length>1) { showBanner(`${esc(G.players[pick].name)} 차례`, 1300); vib(30); }
 }
 function shoot(speed, devDeg){
   const b = G.balls[G.cur]; b.prev = {x:b.x, y:b.y};
@@ -447,7 +447,7 @@ function onRollEnd(r){
   G.phase = 'wait'; updateHud();
   if (r==='in'){
     b.done = true; b.x=h.cup[0]; b.y=h.cup[1]; b.vx=b.vy=0; sndCup(); vib([40,60,160]);
-    showBanner(`${G.players.length>1?p.name+' ':''}홀인!<br>${b.strokes}타 · ${scoreName(b.strokes,h.par)}`, 1900);
+    showBanner(`${G.players.length>1?esc(p.name)+' ':''}홀인!<br>${b.strokes}타 · ${scoreName(b.strokes,h.par)}`, 1900);
     setTimeout(nextTurn, 2000); return;
   }
   // OB: 2벌타, 공이 나간 자리 근처 코스 안쪽(말뚝에서 1.2m 안)에 놓고 다시 침
